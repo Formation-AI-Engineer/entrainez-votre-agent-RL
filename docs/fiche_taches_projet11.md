@@ -23,6 +23,7 @@ plus une **étape 0** de préparation d'environnement.
 | [`mission_etape2_optimisation_hyperparametres.md`](mission_etape2_optimisation_hyperparametres.md) | Expériences TensorBoard, un hyperparamètre à la fois → > 200 stable |
 | [`mission_etape3_api_gui_dashboard.md`](mission_etape3_api_gui_dashboard.md) | API FastAPI `/play`, GUI Streamlit, tableau de bord, vidéo |
 | [`livrables_bilan.md`](livrables_bilan.md) | Packaging des livrables, nommage, autoévaluation, session de bilan |
+| [`../cours/README.md`](../cours/README.md) | Cours de synthèse (9 chapitres) : théorie RL, environnements, algorithmes, SB3, tuning, déploiement, soutenance |
 
 ## Livrables
 

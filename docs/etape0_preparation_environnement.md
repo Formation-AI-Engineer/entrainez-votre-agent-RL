@@ -60,7 +60,8 @@ comme les projets précédents, Colab restant une option de secours pour les ent
 ## Points de vigilance
 - **Box2D / swig** : `gymnasium[box2d]` dépend de `box2d-py` (compilé depuis les sources) → `swig` doit
   être sur le `PATH` au moment du build. `swig` n'est pas installé sur la machine (pas de `apt`) → installé
-  via `uv tool install swig` (binaire dans `~/.local/bin`).
+  via `uv tool install swig` (binaire dans `~/.local/bin`, sans sudo, portable). Alternative
+  équivalente : `sudo apt install swig` (swig ne sert qu'au build, une seule fois).
 - **Pas de GPU** : `torch` épinglé sur l'index CPU (évite ~8 Go de runtime CUDA). Les entraînements
   LunarLander (10⁵–10⁶ pas) restent faisables en CPU (MLP petit), mais **longs** → planifier, lancer en
   arrière-plan, sauvegarder (`CheckpointCallback`/`EvalCallback`). Colab GPU n'apporte quasiment rien

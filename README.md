@@ -28,6 +28,7 @@ Toute la **logique RL est côté API (backend)** ; la GUI et le tableau de bord 
 ```
 .
 ├── docs/            # Fiches de suivi (contexte, une fiche par exercice / étape de mission, mentor)
+├── cours/           # Cours de synthèse : fondamentaux RL, Gymnasium, Q-Learning, DQN, PPO, SB3, déploiement
 ├── notebooks/       # Notebooks exercices 1-3 + notebook mission (livrable 1)
 ├── lander/          # Logique métier RL : environnement, chargement du modèle, épisodes, évaluation
 ├── api/             # API REST FastAPI (livrable 3) — endpoint /play
@@ -47,6 +48,7 @@ Prérequis : **Python 3.10–3.12** et [`uv`](https://docs.astral.sh/uv/). Tout 
 
 ```bash
 # 1. swig est requis pour compiler Box2D (LunarLander) : l'installer une fois via uv
+#    (alternative équivalente sur Ubuntu/WSL : sudo apt install swig)
 uv tool install swig
 
 # 2. Installer les dépendances dans un environnement isolé
