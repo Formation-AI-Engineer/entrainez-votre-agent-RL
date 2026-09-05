@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environnement virtuel
+.venv/
+env/
+venv/
+
+# Secrets / config locale
+.env
+*.local
+
+# Artefacts d'entraînement (reconstructibles via les scripts / notebooks)
+# TensorBoard
+logs/*
+!logs/.gitkeep
+# modèles SB3 sauvegardés (le meilleur modèle livré est copié dans livrables/)
+models/*.zip
+models/*.pkl
+# vidéos RecordVideo (le mp4 livrable est copié dans livrables/)
+videos/*
+!videos/.gitkeep
+# journaux de parties jouées (alimentent le tableau de bord)
+data/episodes/*
+!data/episodes/.gitkeep
+optuna*.db
+
+# Caches
+.cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Artefacts Windows (flux de données alternatifs)
+*:Zone.Identifier
+
+# Préparation de soutenance (notes perso — jamais versionnées)
+/soutenance_prive/
