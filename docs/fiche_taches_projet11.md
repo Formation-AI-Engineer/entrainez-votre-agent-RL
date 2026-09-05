@@ -6,6 +6,7 @@
 **Structure officielle** : 2 ressources vidéo + 3 exercices + 1 mission (3 étapes) + livrables/bilan,
 plus une **étape 0** de préparation d'environnement.
 **Entreprise fictive** : AstroDynamics (ingénieur ML junior spécialisé RL).
+**Dépôt** : `git@github.com:Formation-AI-Engineer/entrainez-votre-agent-RL.git` (branche `main`).
 
 ## Documents du projet
 
@@ -28,7 +29,7 @@ plus une **étape 0** de préparation d'environnement.
 | Livrable | Activité | Statut |
 |----------|----------|--------|
 | `pyproject.toml` + env virtuel uv (Gymnasium/Box2D/SB3/PyTorch CPU) | 0 | [x] |
-| Structure de dossiers + `.gitignore` + `README.md` initial + premier commit | 0 | [~] (reste le commit) |
+| Structure de dossiers + `.gitignore` + `README.md` initial + premier commit | 0 | [x] |
 | Notes des 2 ressources vidéo (concepts → vocabulaire de soutenance) | R1–R2 | [ ] |
 | Notebook exercice 1 : espaces CartPole + 10 épisodes aléatoires | E1 | [ ] |
 | Notebook exercice 2 : Q-table (16, 4) + Q-Learning + taux de réussite sur 100 épisodes | E2 | [ ] |

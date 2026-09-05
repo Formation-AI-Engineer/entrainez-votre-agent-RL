@@ -54,7 +54,8 @@ comme les projets précédents, Colab restant une option de secours pour les ent
 ### 0.5 Premier commit
 - [x] `git init`
 - [x] Vérifier que le `.gitignore` filtre bien `.venv`, `logs/`, `models/*.zip`, `videos/`
-- [ ] Premier commit (structure + docs + `pyproject.toml` + `uv.lock` + PDF de l'énoncé)
+- [x] Premier commit (structure + docs + `pyproject.toml` + `uv.lock` + PDF de l'énoncé) poussé sur
+      `origin/main` — `git@github.com:Formation-AI-Engineer/entrainez-votre-agent-RL.git`
 
 ## Points de vigilance
 - **Box2D / swig** : `gymnasium[box2d]` dépend de `box2d-py` (compilé depuis les sources) → `swig` doit
@@ -73,4 +74,4 @@ comme les projets précédents, Colab restant une option de secours pour les ent
 - Ne **pas** versionner `.venv`, `logs/`, modèles `.zip`, vidéos (reconstructibles) — les livrables finaux
   sont copiés dans un dossier de dépôt à part (cf. `livrables_bilan.md`).
 
-## Statut : TERMINÉ (env uv synchronisé, imports/environnements/vidéo vérifiés — reste le premier commit)
+## Statut : TERMINÉ (env uv synchronisé, imports/environnements/vidéo vérifiés, premier commit poussé)
