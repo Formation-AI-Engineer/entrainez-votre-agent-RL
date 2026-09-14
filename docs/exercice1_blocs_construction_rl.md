@@ -16,14 +16,19 @@ vérifié avec le mentor (code partagé en session de mentorat).
 ## Tâches
 
 ### 1.1 Créez et explorez un environnement
-- [ ] Notebook `notebooks/exercice1_cartpole_random.ipynb`
-- [ ] `env = gym.make("CartPole-v1")`
-- [ ] Afficher `env.observation_space` → `Box(4,)` : position/vitesse du chariot, angle/vitesse angulaire du mât
+- [x] Notebook `notebooks/exercice1_cartpole_random.ipynb` (autonome, compatible Colab, exécuté avec sorties)
+- [x] `env = gym.make("CartPole-v1")` (+ wrappers automatiques, `max_episode_steps=500`, seuil 475)
+- [x] Afficher `env.observation_space` → `Box(4,)` : position/vitesse du chariot, angle/vitesse angulaire du mât
       (bornes, dtype) ; `env.action_space` → `Discrete(2)` : pousser à gauche / à droite
-- [ ] `observation_space.sample()` et `action_space.sample()` : exemples d'observation / action aléatoires
-- [ ] Noter le **type** de chaque espace (`Box` = continu, `Discrete` = discret) et pourquoi c'est crucial
+- [x] `observation_space.sample()` et `action_space.sample()` : exemples d'observation / action aléatoires
+      (graines fixées) + comparaison avec une observation réelle `env.reset(seed=42)`
+- [x] Noter le **type** de chaque espace (`Box` = continu, `Discrete` = discret) et pourquoi c'est crucial
       (choix des algorithmes : Q-table impossible sur un état continu → E2 sur FrozenLake, DQN en E3)
-- [ ] Bonus : afficher un rendu `rgb_array` d'un état initial avec matplotlib
+      → tableau comparatif CartPole / FrozenLake / LunarLander (Q-table ? DQN ? PPO ?)
+- [x] Bonus : afficher un rendu `rgb_array` d'un état initial avec matplotlib
+- [x] (Ajout) Bornes d'observation ≠ conditions d'échec : ±4,8 m / ±24° (espace) vs ±2,4 m / ±12° (`terminated`)
+
+Fonctions écrites : `describe_space(space)`, `format_space(space)`, `summarize_env_spaces(env_id)`.
 
 ### 1.2 Implémentez une politique aléatoire
 - [ ] Boucle `for episode in range(10)` :
@@ -51,4 +56,4 @@ vérifié avec le mentor (code partagé en session de mentorat).
 - Gymnasium — guide de base sur les environnements, exemple d'utilisation de base.
 - Google Colab (optionnel).
 
-## Statut : À FAIRE
+## Statut : EN COURS (1.1 fait)

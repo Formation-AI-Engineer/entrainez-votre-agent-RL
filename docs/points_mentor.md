@@ -36,12 +36,35 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   fonctionne aussi en discret et est souvent plus stable. Décision : baseline des deux, optimisation de
   celui retenu (justifié par les résultats de l'étape 1). *À valider avec le mentor.*
 
-## 3. Éléments à demander au mentor
+### 2.4 Conventions de code
+- **Identifiants en anglais** (fonctions, variables, constantes : `describe_space`, `initial_observation`,
+  `ACTION_LABELS`…) ; **explications en français** (markdown, commentaires, docstrings, docs).
+  Raison : standard du métier, cohérent avec les API manipulées (Gymnasium, SB3, PyTorch), code
+  réutilisable tel quel dans les modules `lander/` / `api/`.
+- **Graine unique `SEED = 42`** fixée partout (`env.reset(seed=…)`, `space.seed(…)`, plus tard `seed=` des
+  modèles) → résultats reproductibles d'une exécution à l'autre.
+- Notebooks **exécutés et versionnés avec leurs sorties** (le mentor les lit sans rien relancer) et
+  vérifiés par `ruff check` / `ruff format`.
+
+## 3. Décisions de réalisation (par activité)
+
+### Exercice 1 — CartPole, politique aléatoire
+- **Notebook autonome** (`notebooks/exercice1_cartpole_random.ipynb`) : n'importe rien de `lander/`, donc
+  ouvrable tel quel dans Colab. Les exercices sont pédagogiques ; le package `lander/` est réservé à la mission.
+- **Rendu headless** : `SDL_VIDEODRIVER=dummy` défini en tête de notebook (WSL2 sans écran) ;
+  `render_mode="rgb_array"` + `matplotlib` au lieu de `"human"`.
+- **Ajouts au-delà de l'énoncé** (tâche 1.1), pour préparer la suite :
+  - comparaison `space.sample()` (valide mais irréaliste) vs `env.reset()` (état initial réaliste) ;
+  - distinction **bornes de l'espace d'observation** (±4,8 m, ±24°) vs **conditions d'échec** (±2,4 m, ±12°) ;
+  - tableau **CartPole / FrozenLake / LunarLander** : types d'espaces → Q-table / DQN / PPO applicables.
+    Il justifie à l'avance l'enchaînement E2 (Q-table) → E3 (DQN) → mission (DQN et PPO).
+
+## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).
 - [ ] Format du livrable API/GUI/dashboard : un `.py` unique par livrable ou un dossier de modules zippé ?
 
-## 4. Questions ouvertes
+## 5. Questions ouvertes
 - Budget d'entraînement raisonnable attendu pour dépasser 200 en CPU (≈ 5×10⁵ pas DQN ?) ;
 - Écart-type « faible » : y a-t-il un seuil attendu (ex. < 50) ?
 - Vidéo 20–30 s : un seul épisode ralenti ou plusieurs atterrissages enchaînés ?
