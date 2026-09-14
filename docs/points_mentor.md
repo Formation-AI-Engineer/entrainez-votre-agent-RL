@@ -58,6 +58,16 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   - distinction **bornes de l'espace d'observation** (±4,8 m, ±24°) vs **conditions d'échec** (±2,4 m, ±12°) ;
   - tableau **CartPole / FrozenLake / LunarLander** : types d'espaces → Q-table / DQN / PPO applicables.
     Il justifie à l'avance l'enchaînement E2 (Q-table) → E3 (DQN) → mission (DQN et PPO).
+- **Graine au premier `reset` seulement** (tâche 1.2) : `env.reset(seed=SEED)` à l'épisode 1, puis
+  `env.reset()`. Re-seeder à chaque épisode rejouerait 10 fois **le même** état initial ; seeder une fois
+  donne 10 épisodes différents mais reproductibles d'une exécution à l'autre.
+- **Écart-type = `np.std`** (population, `ddof=0`), comme `evaluate_policy` de SB3 → chiffres comparables
+  entre exercices et mission.
+- **Boucle écrite en clair** telle que demandée par l'énoncé (vérification mentor), puis **factorisée**
+  (`run_random_policy`) pour l'ajout suivant.
+- **Ajout : 1 000 épisodes aléatoires** (< 1 s) → référence fiable **21,9 ± 11,2**. Nos 10 épisodes
+  (26,4) la surestimaient de ~20 %, et la moyenne sur 10 épisodes varie de 14,2 à 34,6 selon le tirage.
+  Démonstration chiffrée de la règle de la mission : évaluer sur ≥ 50–100 épisodes.
 
 ## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).

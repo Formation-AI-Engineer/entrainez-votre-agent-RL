@@ -31,14 +31,18 @@ vérifié avec le mentor (code partagé en session de mentorat).
 Fonctions écrites : `describe_space(space)`, `format_space(space)`, `summarize_env_spaces(env_id)`.
 
 ### 1.2 Implémentez une politique aléatoire
-- [ ] Boucle `for episode in range(10)` :
-  - [ ] `obs, info = env.reset()` ; réinitialiser `total_reward = 0`, `terminated = truncated = False`
-  - [ ] `while not (terminated or truncated)` : `action = env.action_space.sample()` ;
-        `obs, reward, terminated, truncated, info = env.step(action)` ; `total_reward += reward`
-  - [ ] Afficher `Épisode i : récompense totale = …`
-- [ ] `env.close()` en fin de script
-- [ ] Bonus : stocker les 10 récompenses, tracer un bar chart matplotlib, commenter la moyenne (~20) et la
+- [x] Boucle `for episode in range(10)` :
+  - [x] `observation, info = env.reset()` (graine au 1er reset seulement) ; réinitialiser `total_reward = 0`,
+        `terminated = truncated = False`
+  - [x] `while not (terminated or truncated)` : `action = env.action_space.sample()` ;
+        `observation, reward, terminated, truncated, info = env.step(action)` ; `total_reward += reward`
+  - [x] Afficher `Épisode i : récompense totale = …` (+ nombre de pas et motif de fin)
+- [x] `env.close()` en fin de script (dernière cellule du notebook)
+- [x] Bonus : stocker les 10 récompenses, tracer un bar chart matplotlib, commenter la moyenne (~20) et la
       variance (politique aléatoire = référence basse ; CartPole « résolu » = 475+ sur 500 max)
+      → **26,4 ± 10,1** (13 à 49), 10/10 épisodes `terminated`, bande ± 1 écart-type sur le graphique
+- [x] (Ajout) Même boucle factorisée (`run_random_policy`) sur **1 000 épisodes** → **21,9 ± 11,2** ;
+      moyennes sur 10 épisodes de 14,2 à 34,6 selon le bloc → justifie l'évaluation sur ≥ 50–100 épisodes
 
 ### 1.3 Restitution
 - [ ] Cellules markdown : ce qu'est un épisode, `terminated` (échec : mât tombé / chariot sorti) vs
@@ -56,4 +60,4 @@ Fonctions écrites : `describe_space(space)`, `format_space(space)`, `summarize_
 - Gymnasium — guide de base sur les environnements, exemple d'utilisation de base.
 - Google Colab (optionnel).
 
-## Statut : EN COURS (1.1 fait)
+## Statut : EN COURS (1.1 et 1.2 faits)
