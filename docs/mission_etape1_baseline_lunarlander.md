@@ -26,7 +26,7 @@ pour mesurer une performance initiale. Mettre en place rapidement un **pipeline 
 - [ ] Lien métier : **sécurité** (éviter le crash, poser sur les deux jambes) et **carburant** (pénalité moteur) sont
       déjà encodés dans la récompense → l'objectif AstroDynamics = maximiser cette récompense
 - [ ] Noter les paramètres de l'environnement (`gravity`, `enable_wind`, `wind_power`, `turbulence_power`,
-      `continuous=True/False`) → version discrète retenue (énoncé), variantes vent/turbulence = robustesse bonus
+      `continuous=True/False`) → version discrète retenue (énoncé), variantes vent/turbulence = test de robustesse
 - [ ] Politique aléatoire sur 10 épisodes : récompense moyenne (≈ −150 à −200) + rendu `rgb_array` de
       quelques frames (matplotlib) pour illustrer le crash
 

@@ -29,7 +29,7 @@ Exercice guidé, vérifié avec le mentor.
       next_state, done)` ; `sample(batch_size)` via `random.sample()` ; `__len__`
 - [ ] Instancier un DQN et afficher son architecture (`print(model)`), tester un `forward` sur une
       observation `env.reset()` convertie en tenseur
-- [ ] Bonus : `torchinfo`/comptage des paramètres ; expliquer pourquoi deux sorties (une Q par action) plutôt
+- [ ] `torchinfo`/comptage des paramètres ; expliquer pourquoi deux sorties (une Q par action) plutôt
       qu'une entrée (état, action)
 
 ### 3.2 Comprenez et assemblez la boucle d'entraînement DQN
@@ -54,7 +54,7 @@ Exercice guidé, vérifié avec le mentor.
 - [ ] `mean_reward, std_reward = evaluate_policy(model, env, n_eval_episodes=100)` → afficher
 - [ ] `model.save("models/dqn_cartpole")` puis `DQN.load(...)` et re-évaluer (vérifier la persistance)
 - [ ] Visualiser la courbe `rollout/ep_rew_mean` dans TensorBoard (capture dans le notebook)
-- [ ] Bonus : comparer 5 000 vs 25 000 vs 50 000 pas ; tester `PPO` sur CartPole (généralement plus rapide à
+- [ ] Comparer 5 000 vs 25 000 vs 50 000 pas ; tester `PPO` sur CartPole (généralement plus rapide à
       converger) — première comparaison d'algorithmes avant la mission
 
 ### 3.4 Restitution

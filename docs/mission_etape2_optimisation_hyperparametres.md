@@ -49,7 +49,7 @@ expérimentalement, en partant de la baseline et en ne changeant qu'un axe par r
       (la courbe DQN peut redescendre après un pic)
 - [ ] Évaluation finale du meilleur modèle : **100 épisodes**, `deterministic=True`, **plusieurs seeds
       d'environnement** → moyenne > 200, écart-type faible (cible < 40–50), distribution (histogramme, boxplot)
-- [ ] Robustesse (bonus) : évaluer avec `enable_wind=True` / turbulence ; commenter
+- [ ] Robustesse : évaluer avec `enable_wind=True` / turbulence ; commenter
 - [ ] Copier le modèle retenu en `models/best_model.zip` (+ `models/best_model.json` : algo, hyperparamètres,
       métriques, date) → servi par l'API (étape 3)
 - [ ] Notebook — section « 4. Optimisation des hyperparamètres » : tableau des expériences, captures TensorBoard,

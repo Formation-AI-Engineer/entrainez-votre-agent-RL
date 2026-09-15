@@ -48,7 +48,7 @@ vérifié avec le mentor.
       **sans epsilon**, **sans mise à jour** de la Q-table
 - [ ] `env.reset()` à chaque épisode ; `total_wins += 1` si l'épisode se termine avec `reward == 1.0`
 - [ ] Afficher `Taux de réussite sur 100 épisodes : XX%` (attendu ≈ 70–80 % en mode glissant)
-- [ ] Bonus : comparer avec `is_slippery=False` (≈ 100 %) et avec une politique aléatoire (≈ 1–2 %) ;
+- [ ] Comparer avec `is_slippery=False` (≈ 100 %) et avec une politique aléatoire (≈ 1–2 %) ;
       tester l'effet de γ ou du nombre d'épisodes (première intuition du tuning d'hyperparamètres)
 
 ### 2.4 Restitution

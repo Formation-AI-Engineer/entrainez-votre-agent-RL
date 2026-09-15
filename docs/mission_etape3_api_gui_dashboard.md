@@ -77,7 +77,7 @@ Produire aussi la **vidéo** (livrable 2) d'un atterrissage réussi.
 - [ ] Notebook — section « 6. Déploiement » : architecture, code source clé (extraits), **instructions
       d'utilisation** (installation, lancement API / GUI / dashboard, exemples d'appel)
 - [ ] README : commandes de lancement ; `ruff check .` + `pytest` verts
-- [ ] Bonus : `Dockerfile` / `docker-compose` (API + UI) comme au projet 7
+- [ ] `Dockerfile` / `docker-compose` (API + UI) comme au projet 7
 
 ## Points de vigilance (énoncé)
 - **Toute la logique RL côté API (backend), pas côté GUI (frontend).**

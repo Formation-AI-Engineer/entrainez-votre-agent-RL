@@ -25,8 +25,8 @@ vérifié avec le mentor (code partagé en session de mentorat).
 - [x] Noter le **type** de chaque espace (`Box` = continu, `Discrete` = discret) et pourquoi c'est crucial
       (choix des algorithmes : Q-table impossible sur un état continu → E2 sur FrozenLake, DQN en E3)
       → tableau comparatif CartPole / FrozenLake / LunarLander (Q-table ? DQN ? PPO ?)
-- [x] Bonus : afficher un rendu `rgb_array` d'un état initial avec matplotlib
-- [x] (Ajout) Bornes d'observation ≠ conditions d'échec : ±4,8 m / ±24° (espace) vs ±2,4 m / ±12° (`terminated`)
+- [x] Afficher un rendu `rgb_array` d'un état initial avec matplotlib
+- [x] Bornes d'observation ≠ conditions d'échec : ±4,8 m / ±24° (espace) vs ±2,4 m / ±12° (`terminated`)
 
 Fonctions écrites : `describe_space(space)`, `format_space(space)`, `summarize_env_spaces(env_id)`.
 
@@ -38,16 +38,25 @@ Fonctions écrites : `describe_space(space)`, `format_space(space)`, `summarize_
         `observation, reward, terminated, truncated, info = env.step(action)` ; `total_reward += reward`
   - [x] Afficher `Épisode i : récompense totale = …` (+ nombre de pas et motif de fin)
 - [x] `env.close()` en fin de script (dernière cellule du notebook)
-- [x] Bonus : stocker les 10 récompenses, tracer un bar chart matplotlib, commenter la moyenne (~20) et la
+- [x] Stocker les 10 récompenses, tracer un bar chart matplotlib, commenter la moyenne (~20) et la
       variance (politique aléatoire = référence basse ; CartPole « résolu » = 475+ sur 500 max)
       → **26,4 ± 10,1** (13 à 49), 10/10 épisodes `terminated`, bande ± 1 écart-type sur le graphique
-- [x] (Ajout) Même boucle factorisée (`run_random_policy`) sur **1 000 épisodes** → **21,9 ± 11,2** ;
+- [x] Même boucle factorisée (`run_random_policy`) sur **1 000 épisodes** → **21,9 ± 11,2** ;
       moyennes sur 10 épisodes de 14,2 à 34,6 selon le bloc → justifie l'évaluation sur ≥ 50–100 épisodes
 
-### 1.3 Restitution
-- [ ] Cellules markdown : ce qu'est un épisode, `terminated` (échec : mât tombé / chariot sorti) vs
-      `truncated` (limite de 500 pas), rôle de `info`
+### 1.3 `terminated` vs `truncated`
+- [x] Démonstration : politique aléatoire → `terminated` (30 pas, mât à −12,3°) ; heuristique à la main
+      `angle + vitesse angulaire > 0` → `truncated` (500 pas) ; conséquence pour le masque `(1 - dones)`
+      du DQN (E3)
+- Théorie (épisode, `terminated`/`truncated`, `info`) non reprise dans le notebook : voir
+  `cours/02_gymnasium_environnements.md` et `cours/09_glossaire_soutenance.md`
+- [x] Notebook prêt au partage : badge « Open in Colab » + cellule d'installation Colab (conditionnelle)
 - [ ] Partager le notebook au mentor (ipynb / lien Colab)
+
+Fonctions ajoutées : `random_policy`, `balancing_policy`, `run_episode` (type `Policy`).
+
+> Note : l'énoncé ne comporte que **deux étapes** (1.1 et 1.2). Le reste (tableau des 3 environnements,
+> rendu, bilan chiffré, 1 000 épisodes, tâche 1.3) va au-delà : on garde ce qui est pertinent après relecture.
 
 ## Points de vigilance (énoncé)
 - `env.step()` retourne **5 valeurs** : stocker les cinq.
@@ -60,4 +69,4 @@ Fonctions écrites : `describe_space(space)`, `format_space(space)`, `summarize_
 - Gymnasium — guide de base sur les environnements, exemple d'utilisation de base.
 - Google Colab (optionnel).
 
-## Statut : EN COURS (1.1 et 1.2 faits)
+## Statut : TERMINÉ (reste : partage du notebook au mentor)

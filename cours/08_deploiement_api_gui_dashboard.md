@@ -120,4 +120,4 @@ env = RecordVideo(env, "videos/", episode_trigger=lambda e: True, name_prefix="e
   sur un agent aléatoire (rapide).
 - `ruff check .`, `pytest` ; README avec les commandes ; notebook section « Déploiement » avec les
   instructions et des extraits de code (exigé par l'énoncé).
-- Bonus : Dockerfile (API) + docker-compose (API + UI), comme au projet 7.
+- Dockerfile (API) + docker-compose (API + UI), comme au projet 7.

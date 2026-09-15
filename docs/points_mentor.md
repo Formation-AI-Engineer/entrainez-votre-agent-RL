@@ -65,9 +65,22 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   entre exercices et mission.
 - **Boucle écrite en clair** telle que demandée par l'énoncé (vérification mentor), puis **factorisée**
   (`run_random_policy`) pour l'ajout suivant.
-- **Ajout : 1 000 épisodes aléatoires** (< 1 s) → référence fiable **21,9 ± 11,2**. Nos 10 épisodes
+- **1 000 épisodes aléatoires** (< 1 s) → référence fiable **21,9 ± 11,2**. Nos 10 épisodes
   (26,4) la surestimaient de ~20 %, et la moyenne sur 10 épisodes varie de 14,2 à 34,6 selon le tirage.
   Démonstration chiffrée de la règle de la mission : évaluer sur ≥ 50–100 épisodes.
+- **`truncated` montré par l'exemple** (tâche 1.3) : la politique aléatoire ne dépasse jamais ~100 pas,
+  donc ne produit jamais `truncated`. J'ai ajouté une **heuristique écrite à la main**
+  (`angle + vitesse angulaire > 0` → pousser à droite) qui tient les 500 pas. Elle rend la différence
+  visible et montre que l'observation contient l'information nécessaire, ce que le DQN devra apprendre seul.
+  Ce n'est **pas** un agent RL : la règle est codée, pas apprise. La partie 3 du notebook se limite à
+  cette démonstration ; la théorie (épisode, `info`) est dans le cours de synthèse (`cours/02`).
+- **`terminated` vs `truncated` relié au bootstrap** : si `terminated`, la cible vaut `r` ; si
+  `truncated`, elle reste `r + γ max Q(s')`. Pour le DQN manuel (E3), le masque `(1 - dones)` sera construit
+  à partir de `terminated` seulement — **à vérifier dans la boucle fournie par le mentor**.
+- **Colab** : badge « Open in Colab » + cellule d'installation exécutée **uniquement sous Colab**
+  (`swig` puis `gymnasium[classic-control,toy-text,box2d]`) ; ignorée en local. **Non testée sur Colab**
+  (pas d'accès depuis la machine) ; le lien suppose le dépôt poussé et accessible (public, ou compte
+  GitHub autorisé dans Colab). Solution de repli : partager le `.ipynb`, exécuté avec ses sorties.
 
 ## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).
