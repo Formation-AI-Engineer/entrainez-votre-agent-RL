@@ -49,8 +49,8 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
 ## 3. Décisions de réalisation (par activité)
 
 ### Exercice 1 — CartPole, politique aléatoire
-- **Notebook autonome** (`notebooks/exercice1_cartpole_random.ipynb`) : n'importe rien de `lander/`, donc
-  ouvrable tel quel dans Colab. Les exercices sont pédagogiques ; le package `lander/` est réservé à la mission.
+- **Notebook autonome** (`notebooks/exercice1_cartpole_random.ipynb`) : n'importe rien de `lander/`.
+  Les exercices sont pédagogiques ; le package `lander/` est réservé à la mission.
 - **Rendu headless** : `SDL_VIDEODRIVER=dummy` défini en tête de notebook (WSL2 sans écran) ;
   `render_mode="rgb_array"` + `matplotlib` au lieu de `"human"`.
 - **Ajouts au-delà de l'énoncé** (tâche 1.1), pour préparer la suite :
@@ -77,10 +77,8 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
 - **`terminated` vs `truncated` relié au bootstrap** : si `terminated`, la cible vaut `r` ; si
   `truncated`, elle reste `r + γ max Q(s')`. Pour le DQN manuel (E3), le masque `(1 - dones)` sera construit
   à partir de `terminated` seulement — **à vérifier dans la boucle fournie par le mentor**.
-- **Colab** : badge « Open in Colab » + cellule d'installation exécutée **uniquement sous Colab**
-  (`swig` puis `gymnasium[classic-control,toy-text,box2d]`) ; ignorée en local. **Non testée sur Colab**
-  (pas d'accès depuis la machine) ; le lien suppose le dépôt poussé et accessible (public, ou compte
-  GitHub autorisé dans Colab). Solution de repli : partager le `.ipynb`, exécuté avec ses sorties.
+- **Pas de cellule d'installation Colab** : non demandée par l'énoncé (les librairies sont un prérequis,
+  couvert par l'étape 0 avec `uv`). Partage au mentor par le fichier `.ipynb` exécuté, sorties visibles.
 
 ## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).

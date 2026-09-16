@@ -16,7 +16,7 @@ vérifié avec le mentor (code partagé en session de mentorat).
 ## Tâches
 
 ### 1.1 Créez et explorez un environnement
-- [x] Notebook `notebooks/exercice1_cartpole_random.ipynb` (autonome, compatible Colab, exécuté avec sorties)
+- [x] Notebook `notebooks/exercice1_cartpole_random.ipynb` (autonome, exécuté avec sorties)
 - [x] `env = gym.make("CartPole-v1")` (+ wrappers automatiques, `max_episode_steps=500`, seuil 475)
 - [x] Afficher `env.observation_space` → `Box(4,)` : position/vitesse du chariot, angle/vitesse angulaire du mât
       (bornes, dtype) ; `env.action_space` → `Discrete(2)` : pousser à gauche / à droite
@@ -50,8 +50,7 @@ Fonctions écrites : `describe_space(space)`, `format_space(space)`, `summarize_
       du DQN (E3)
 - Théorie (épisode, `terminated`/`truncated`, `info`) non reprise dans le notebook : voir
   `cours/02_gymnasium_environnements.md` et `cours/09_glossaire_soutenance.md`
-- [x] Notebook prêt au partage : badge « Open in Colab » + cellule d'installation Colab (conditionnelle)
-- [ ] Partager le notebook au mentor (ipynb / lien Colab)
+- [ ] Partager le notebook au mentor (fichier `.ipynb` exécuté, sorties visibles)
 
 Fonctions ajoutées : `random_policy`, `balancing_policy`, `run_episode` (type `Policy`).
 
