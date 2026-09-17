@@ -33,7 +33,7 @@ plus une **étape 0** de préparation d'environnement.
 | Structure de dossiers + `.gitignore` + `README.md` initial + premier commit | 0 | [x] |
 | Notes des 2 ressources vidéo (concepts → vocabulaire de soutenance) | R1–R2 | [ ] |
 | Notebook exercice 1 : espaces CartPole + 10 épisodes aléatoires | E1 | [x] |
-| Notebook exercice 2 : Q-table (16, 4) + Q-Learning + taux de réussite sur 100 épisodes | E2 | [ ] |
+| Notebook exercice 2 : Q-table (16, 4) + Q-Learning + taux de réussite sur 100 épisodes | E2 | [~] |
 | Notebook exercice 3 : classes `DQN` + `ReplayBuffer`, boucle DQN (mentor) + courbe, DQN SB3 ≥ 25 000 pas + `dqn_cartpole.zip` | E3 | [ ] |
 | Notebook exercices partagé au mentor (ipynb / lien Colab) | E1–E3 | [ ] |
 | Mission — exploration LunarLander-v3 + baseline documentée (≥ 50 épisodes) | M1 | [ ] |

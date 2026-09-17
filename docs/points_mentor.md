@@ -86,6 +86,16 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
 - **Pas de cellule d'installation Colab** : non demandée par l'énoncé (les librairies sont un prérequis,
   couvert par l'étape 0 avec `uv`). Partage au mentor par le fichier `.ipynb` exécuté, sorties visibles.
 
+### Exercice 2 — FrozenLake, Q-Learning
+- **Périmètre** : les trois étapes de l'énoncé (Q-table, boucle de Q-Learning, évaluation). L'étape
+  « Restitution » de la fiche initiale, absente de l'énoncé, est retirée.
+- **Ajouts retenus**, courts et utiles à la compréhension : carte du lac avec les numéros d'état ;
+  progression affichée pendant l'entraînement (pas de graphique) ; Q-table finale et politique apprise en
+  flèches ; comparaison avec un agent aléatoire. **Écarté** : la comparaison avec le lac non glissant, qui
+  demanderait un second entraînement complet.
+- **`is_slippery=True` écrit explicitement** dans `gym.make`, alors que c'est la valeur par défaut : la
+  glace glissante change tout (environ 1 action sur 3 exécutée comme demandé), autant la rendre visible.
+
 ## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).
