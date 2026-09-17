@@ -63,11 +63,17 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   donne 10 épisodes différents mais reproductibles d'une exécution à l'autre.
 - **Écart-type = `np.std`** (population, `ddof=0`), comme `evaluate_policy` de SB3 → chiffres comparables
   entre exercices et mission.
-- **Boucle écrite en clair** telle que demandée par l'énoncé (vérification mentor), puis **factorisée**
-  (`run_random_policy`) pour l'ajout suivant.
+- **Une seule fonction `run_policy(env, policy, ...)`**, la politique en paramètre, pour la boucle de
+  l'énoncé (10 épisodes aléatoires, `verbose=True` → affichage par épisode), pour les 1 000 épisodes et
+  pour la démonstration `terminated`/`truncated` : aucune duplication de la boucle. Le `for` et le `while`
+  interne demandés par l'énoncé sont dans la fonction. `env` sert jusqu'à la fin et `env.close()` est la
+  dernière cellule du notebook.
 - **1 000 épisodes aléatoires** (< 1 s) → référence fiable **21,9 ± 11,2**. Nos 10 épisodes
   (26,4) la surestimaient de ~20 %, et la moyenne sur 10 épisodes varie de 14,2 à 34,6 selon le tirage.
   Démonstration chiffrée de la règle de la mission : évaluer sur ≥ 50–100 épisodes.
+- **Pas de bilan séparé des 10 épisodes ni de graphiques** (diagramme en barres et histogrammes supprimés) :
+  l'étude sur 1 000 épisodes se limite à la moyenne ± écart-type (10 et 1 000 épisodes) et à l'écart
+  des moyennes sur 10 épisodes (14,2 à 34,6).
 - **`truncated` montré par l'exemple** (tâche 1.3) : la politique aléatoire ne dépasse jamais ~100 pas,
   donc ne produit jamais `truncated`. J'ai ajouté une **heuristique écrite à la main**
   (`angle + vitesse angulaire > 0` → pousser à droite) qui tient les 500 pas. Elle rend la différence

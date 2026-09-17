@@ -38,11 +38,11 @@ Fonctions écrites : `describe_space(space)`, `format_space(space)`, `summarize_
         `observation, reward, terminated, truncated, info = env.step(action)` ; `total_reward += reward`
   - [x] Afficher `Épisode i : récompense totale = …` (+ nombre de pas et motif de fin)
 - [x] `env.close()` en fin de script (dernière cellule du notebook)
-- [x] Stocker les 10 récompenses, tracer un bar chart matplotlib, commenter la moyenne (~20) et la
-      variance (politique aléatoire = référence basse ; CartPole « résolu » = 475+ sur 500 max)
-      → **26,4 ± 10,1** (13 à 49), 10/10 épisodes `terminated`, bande ± 1 écart-type sur le graphique
-- [x] Même boucle factorisée (`run_random_policy`) sur **1 000 épisodes** → **21,9 ± 11,2** ;
-      moyennes sur 10 épisodes de 14,2 à 34,6 selon le bloc → justifie l'évaluation sur ≥ 50–100 épisodes
+- [x] Boucle rangée dans **une seule fonction** `run_policy(env, policy, n_episodes, seed, verbose)`,
+      la politique en paramètre : 10 épisodes affichés (`verbose=True`), puis **1 000 épisodes** →
+      moyenne ± écart-type
+      **21,9 ± 11,2** (26,4 ± 10,1 sur les 10 épisodes) ; moyennes sur 10 épisodes de 14,2 à 34,6 selon
+      le bloc → justifie l'évaluation sur ≥ 50–100 épisodes
 
 ### 1.3 `terminated` vs `truncated`
 - [x] Démonstration : politique aléatoire → `terminated` (30 pas, mât à −12,3°) ; heuristique à la main
@@ -52,10 +52,10 @@ Fonctions écrites : `describe_space(space)`, `format_space(space)`, `summarize_
   `cours/02_gymnasium_environnements.md` et `cours/09_glossaire_soutenance.md`
 - [ ] Partager le notebook au mentor (fichier `.ipynb` exécuté, sorties visibles)
 
-Fonctions ajoutées : `random_policy`, `balancing_policy`, `run_episode` (type `Policy`).
+Fonction ajoutée : `balancing_policy` (réutilise `run_policy` et `random_policy`, type `Policy`).
 
 > Note : l'énoncé ne comporte que **deux étapes** (1.1 et 1.2). Le reste (tableau des 3 environnements,
-> rendu, bilan chiffré, 1 000 épisodes, tâche 1.3) va au-delà : on garde ce qui est pertinent après relecture.
+> rendu, 1 000 épisodes avec moyenne ± écart-type, tâche 1.3) va au-delà : on garde ce qui est pertinent après relecture.
 
 ## Points de vigilance (énoncé)
 - `env.step()` retourne **5 valeurs** : stocker les cinq.
