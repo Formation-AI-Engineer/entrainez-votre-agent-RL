@@ -34,18 +34,17 @@ entièrement guidé, vérifié avec le mentor.
 - [x] `q_table = np.zeros((n_states, n_actions))` → forme `(16, 4)`
 
 ### 2.2 Implémentez la boucle de Q-Learning
-- [ ] Hyperparamètres : `learning_rate`, `discount_factor`, `epsilon` (valeur minimale et décroissance),
-      nombre d'épisodes (milliers)
-- [ ] Boucle d'entraînement : `reset()` à chaque épisode ; à chaque pas :
-  - [ ] **epsilon-greedy** : nombre aléatoire < epsilon → action aléatoire ; sinon
-        `np.argmax(q_table[state, :])`
-  - [ ] `new_state, reward, terminated, truncated, info = env.step(action)`
-  - [ ] **Bellman** : `q_table[state, action] = q_table[state, action] + lr * (reward + gamma *
-        np.max(q_table[new_state, :]) - q_table[state, action])`
-  - [ ] `state = new_state` ; fin si `terminated or truncated`
-- [ ] **Réduire epsilon** à la fin de chaque épisode
-- [ ] Progression affichée tous les N épisodes (taux de réussite récent, epsilon)
-- [ ] Q-table finale (arrondie) et politique apprise en flèches sur la grille 4×4
+- [x] Hyperparamètres : `LEARNING_RATE = 0.1`, `DISCOUNT_FACTOR = 0.99`, epsilon de 1.0 à 0.01
+      (× 0.999 par épisode, minimum atteint après 4 603 épisodes), `N_TRAINING_EPISODES = 10_000`
+- [x] Boucle d'entraînement : `reset()` à chaque épisode ; à chaque pas :
+  - [x] **epsilon-greedy** : `rng.random() < epsilon` → action aléatoire ; sinon `np.argmax(q_table[state, :])`
+  - [x] `new_state, reward, terminated, truncated, info = env.step(action)`
+  - [x] **Bellman** sur la paire `(state, action)` avec `np.max(q_table[new_state, :])`
+  - [x] `state = new_state` ; fin si `terminated or truncated`
+- [x] **Réduire epsilon** à la fin de chaque épisode
+- [x] Progression affichée tous les 1 000 épisodes : réussite de 5 % à 69 %, puis plateau 66–69 %
+- [x] Q-table finale (arrondie) et politique apprise en flèches : identique à la politique optimale
+      (réussite théorique ≈ 74 % en 100 pas)
 
 ### 2.3 Évaluez votre agent entraîné
 - [ ] Boucle d'évaluation sur 100 épisodes : `action = np.argmax(q_table[state, :])`, **sans epsilon**,
@@ -67,4 +66,4 @@ entièrement guidé, vérifié avec le mentor.
 ## Outils & ressources
 - NumPy, Gymnasium, tutoriel sur le Q-Learning (lien énoncé).
 
-## Statut : EN COURS (2.1 fait)
+## Statut : EN COURS (2.1 et 2.2 faits)

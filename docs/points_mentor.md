@@ -96,6 +96,17 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
 - **`is_slippery=True` écrit explicitement** dans `gym.make`, alors que c'est la valeur par défaut : la
   glace glissante change tout (environ 1 action sur 3 exécutée comme demandé), autant la rendre visible.
 
+- **Hyperparamètres choisis après un petit balayage** (16 combinaisons, évaluation sur 100 et 1 000
+  épisodes) : α ∈ {0,1 ; 0,05}, γ ∈ {0,99 ; 0,95}, 10 000 ou 20 000 épisodes, décroissance 0,999 ou
+  0,9995. Avec γ = 0,99, toutes les combinaisons donnent 72–73 % sur 1 000 épisodes ; γ = 0,95 est
+  instable (jusqu'à 23 %). Retenu : α = 0,1, γ = 0,99, 10 000 épisodes, décroissance 0,999 (≈ 4 s).
+- **Politique apprise vérifiée** : identique à la politique optimale calculée par itération sur les
+  valeurs à partir du modèle de l'environnement (`env.unwrapped.P`) ; réussite théorique 74,0 % en
+  100 pas au plus (82,4 % sans limite de pas).
+- **Générateur séparé pour epsilon-greedy** : `np.random.default_rng(SEED)` pour le tirage « explorer ou
+  exploiter » (API NumPy recommandée) et `env.action_space.seed(SEED)` pour les actions explorées →
+  entraînement reproductible.
+
 ## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).
