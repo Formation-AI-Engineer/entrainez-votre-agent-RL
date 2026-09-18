@@ -107,6 +107,12 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   exploiter » (API NumPy recommandée) et `env.action_space.seed(SEED)` pour les actions explorées →
   entraînement reproductible.
 
+- **Une seule fonction `evaluate_agent(env, policy, n_episodes, seed)`** pour l'agent entraîné et pour
+  l'agent aléatoire : la boucle d'évaluation demandée par l'énoncé est dans la fonction, la politique est
+  un paramètre (même choix qu'à l'exercice 1).
+- **Résultat** : 69 % sur 100 épisodes (3 % pour le hasard), pour un maximum théorique de 74 %. Une mesure
+  sur 100 épisodes varie d'environ ± 4 points : l'écart 69 %/74 % n'est pas significatif.
+
 ## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).

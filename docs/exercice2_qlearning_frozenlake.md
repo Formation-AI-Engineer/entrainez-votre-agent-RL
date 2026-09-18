@@ -47,11 +47,11 @@ entièrement guidé, vérifié avec le mentor.
       (réussite théorique ≈ 74 % en 100 pas)
 
 ### 2.3 Évaluez votre agent entraîné
-- [ ] Boucle d'évaluation sur 100 épisodes : `action = np.argmax(q_table[state, :])`, **sans epsilon**,
-      **sans modifier** la Q-table
-- [ ] `reset()` à chaque épisode ; `total_wins += 1` si l'épisode se termine avec une récompense de 1.0
-- [ ] Afficher `Taux de réussite sur 100 épisodes : XX%`
-- [ ] Comparaison avec une politique aléatoire (même boucle d'évaluation)
+- [x] Fonction `evaluate_agent(env, policy, n_episodes, seed)` : `reset()` à chaque épisode, action
+      `np.argmax(q_table[state, :])` (politique `greedy_policy`), **sans epsilon**, **sans modifier** la
+      Q-table, `total_wins += 1` si la récompense finale vaut 1.0
+- [x] Afficher `Taux de réussite sur 100 épisodes : 69%`
+- [x] Comparaison avec une politique aléatoire (même fonction) : **3 %**
 
 ### Vérification
 - [ ] Partager le notebook au mentor (fichier `.ipynb` exécuté, sorties visibles)
@@ -66,4 +66,4 @@ entièrement guidé, vérifié avec le mentor.
 ## Outils & ressources
 - NumPy, Gymnasium, tutoriel sur le Q-Learning (lien énoncé).
 
-## Statut : EN COURS (2.1 et 2.2 faits)
+## Statut : TERMINÉ (reste : partage du notebook au mentor)
