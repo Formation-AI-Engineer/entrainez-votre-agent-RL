@@ -139,6 +139,13 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   (23,2 puis 21,9 pour le même modèle). L'entraînement, lui, est reproductible (mêmes courbes à chaque
   exécution).
 
+- **Courbes d'entraînement dans le notebook** : `logs/` n'étant pas versionné, les courbes TensorBoard
+  seraient invisibles pour le mentor. Elles sont donc relues avec `EventAccumulator` et tracées dans le
+  notebook. Les runs sont nommés (`tb_log_name="DQN_defaut"` / `"DQN_regle"`) au lieu de `DQN_1`, `DQN_2`.
+  Lecture : la courbe réglée monte jusqu'à ~134 puis chute à ~60 (instabilité classique du DQN) et termine
+  à 76, alors que l'évaluation de la politique finale donne 198,4 — `ep_rew_mean` inclut l'exploration et
+  les anciennes versions de la politique.
+
 ## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).

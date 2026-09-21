@@ -52,6 +52,8 @@ Exercice entièrement guidé, vérifié avec le mentor.
 - [x] Second entraînement à budget égal avec les hyperparamètres CartPole de *RL Baselines3 Zoo*
       (`learning_rate=2.3e-3`, `target_update_interval=10`, `train_freq=256`, `gradient_steps=128`,
       `net_arch=[256, 256]`) → **198,4 ± 22,1** contre 22,7 ± 4,0 ; modèle `dqn_cartpole_tuned.zip`
+- [x] Courbes `rollout/ep_rew_mean` des deux entraînements tracées dans le notebook (relues dans les
+      journaux TensorBoard via `EventAccumulator`) ; runs nommés `DQN_defaut` et `DQN_regle`
 
 ### Vérification
 - [ ] Partager le notebook au mentor (fichier `.ipynb` exécuté, sorties visibles)
