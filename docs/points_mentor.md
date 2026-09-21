@@ -113,6 +113,14 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
 - **Résultat** : 69 % sur 100 épisodes (3 % pour le hasard), pour un maximum théorique de 74 %. Une mesure
   sur 100 épisodes varie d'environ ± 4 points : l'écart 69 %/74 % n'est pas significatif.
 
+### Exercice 3 — CartPole, DQN
+- **Périmètre** : les trois étapes de l'énoncé. L'étape 2 dépend du **code de la boucle d'entraînement
+  fourni par le mentor** (l'énoncé le dit explicitement) : la tâche 3.2 reste en attente.
+- **Réseau retenu** : 3 couches `Linear` 4 → 128 → 128 → 2, activations `F.relu` (17 410 paramètres).
+- **Ajouts retenus**, courts : un `forward` sur une observation réelle (montre la forme (1, 4) attendue par
+  PyTorch et les 2 valeurs Q en sortie) et une démonstration du replay buffer (5 transitions dans une
+  mémoire de capacité 3, pour voir l'oubli automatique et le tirage au hasard).
+
 ## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).
