@@ -121,6 +121,24 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   PyTorch et les 2 valeurs Q en sortie) et une démonstration du replay buffer (5 transitions dans une
   mémoire de capacité 3, pour voir l'oubli automatique et le tirage au hasard).
 
+- **Alias `SB3DQN`** : `from stable_baselines3 import DQN` écraserait la classe `DQN` écrite à la main à
+  l'étape 1 ; l'alias permet de garder les deux et de les distinguer, comme le demande l'énoncé.
+- **Chemins relatifs depuis `notebooks/`** : `tensorboard_log="../logs/"` et modèle sauvegardé dans
+  `../models/dqn_cartpole.zip` (les deux dossiers ne sont pas versionnés). `log_interval=50` évite des
+  centaines de tableaux dans le notebook.
+- **Résultat DQN SB3 par défaut : 22,7 ± 4,0 sur 100 épisodes** (max 500), à peine mieux qu'une politique
+  aléatoire (≈ 22). Les valeurs par défaut de SB3 (lr 1e-4, `target_update_interval=10000`) sont prévues
+  pour des entraînements bien plus longs. L'énoncé n'impose pas de score (≥ 5 000 pas, 25 000 mieux).
+  **Décision** : on garde ce résultat **et** on ajoute un second entraînement à budget égal avec les
+  hyperparamètres CartPole de *RL Baselines3 Zoo* → **198,4 ± 22,1** contre 22,7 ± 4,0. Le changement
+  décisif est `target_update_interval` (10 au lieu de 10 000), devant le taux d'apprentissage et le
+  rythme `train_freq` / `gradient_steps`.
+
+- **Graine de l'environnement d'évaluation** : `evaluate_policy` ne seede pas les épisodes ; sans
+  `eval_env.reset(seed=SEED)`, la moyenne bougeait de plusieurs points d'une exécution à l'autre
+  (23,2 puis 21,9 pour le même modèle). L'entraînement, lui, est reproductible (mêmes courbes à chaque
+  exécution).
+
 ## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).

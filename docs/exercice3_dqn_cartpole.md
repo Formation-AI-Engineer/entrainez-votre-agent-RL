@@ -43,11 +43,15 @@ Exercice entièrement guidé, vérifié avec le mentor.
       (`target_net`), calcul de la perte, étape d'optimisation, copie périodique des poids
 
 ### 3.3 Entraînez et évaluez avec Stable-Baselines3
-- [ ] `from stable_baselines3 import DQN` ; `from stable_baselines3.common.evaluation import evaluate_policy`
-- [ ] `model = DQN("MlpPolicy", env, verbose=1, tensorboard_log="./logs/")`
-- [ ] `model.learn(total_timesteps=25_000)`
-- [ ] `mean_reward, std_reward = evaluate_policy(model, env, n_eval_episodes=100)`
-- [ ] `model.save(...)` → `.zip` sauvegardé
+- [x] `from stable_baselines3 import DQN as SB3DQN` (alias : la classe `DQN` manuelle existe déjà) ;
+      `evaluate_policy` et `Monitor`
+- [x] `model = SB3DQN("MlpPolicy", ENV_ID, verbose=1, tensorboard_log="../logs/", seed=SEED)`
+- [x] `model.learn(total_timesteps=25_000, log_interval=50)` → ≈ 1 600 épisodes, 39 s sur CPU
+- [x] `evaluate_policy(model, eval_env, n_eval_episodes=100)` → **22,7 ± 4,0** (hyperparamètres par défaut)
+- [x] `model.save("../models/dqn_cartpole")` → `dqn_cartpole.zip` (97 Ko, dossier non versionné)
+- [x] Second entraînement à budget égal avec les hyperparamètres CartPole de *RL Baselines3 Zoo*
+      (`learning_rate=2.3e-3`, `target_update_interval=10`, `train_freq=256`, `gradient_steps=128`,
+      `net_arch=[256, 256]`) → **198,4 ± 22,1** contre 22,7 ± 4,0 ; modèle `dqn_cartpole_tuned.zip`
 
 ### Vérification
 - [ ] Partager le notebook au mentor (fichier `.ipynb` exécuté, sorties visibles)
@@ -64,4 +68,4 @@ Exercice entièrement guidé, vérifié avec le mentor.
 ## Outils & ressources
 - PyTorch (tutoriel DQN officiel), `collections.deque`, Gymnasium, SB3 (doc DQN, tutoriel SB3).
 
-## Statut : EN COURS (3.1 fait ; 3.2 en attente du code du mentor)
+## Statut : EN COURS (3.1 et 3.3 faits ; 3.2 en attente du code du mentor)
