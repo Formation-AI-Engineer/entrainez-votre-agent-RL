@@ -146,6 +146,16 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   à 76, alors que l'évaluation de la politique finale donne 198,4 — `ep_rew_mean` inclut l'exploration et
   les anciennes versions de la politique.
 
+### Mission — étape 1 (LunarLander-v3)
+- **Périmètre** : les tâches de l'énoncé (explorer les espaces, choisir l'algorithme selon l'espace
+  d'action, entraîner un premier agent par défaut et l'évaluer sur ≥ 50 épisodes).
+- **Ajout retenu** : une politique aléatoire évaluée sur 50 épisodes (**−172,0 ± 111,0**) comme référence
+  basse, et le rendu d'un état initial. Les deux tiennent en une cellule chacun.
+- **DQN et PPO testés tous les deux** en base de référence : l'énoncé impose DQN pour le discret, mais PPO
+  accepte aussi le discret. Le choix pour l'étape 2 sera justifié par les chiffres mesurés.
+- **Vitesse mesurée sur la machine** : DQN ≈ 1,2 min pour 100 000 pas, PPO ≈ 2,3 min — les entraînements
+  de la mission restent confortables en CPU.
+
 ## 4. Éléments à demander au mentor
 - [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).

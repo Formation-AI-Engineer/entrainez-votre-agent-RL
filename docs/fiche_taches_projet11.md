@@ -36,7 +36,7 @@ plus une **étape 0** de préparation d'environnement.
 | Notebook exercice 2 : Q-table (16, 4) + Q-Learning + taux de réussite sur 100 épisodes | E2 | [x] |
 | Notebook exercice 3 : classes `DQN` + `ReplayBuffer`, boucle DQN (mentor) + courbe, DQN SB3 ≥ 25 000 pas + `dqn_cartpole.zip` | E3 | [~] |
 | Notebook exercices partagé au mentor (ipynb / lien Colab) | E1–E3 | [ ] |
-| Mission — exploration LunarLander-v3 + baseline documentée (≥ 50 épisodes) | M1 | [ ] |
+| Mission — exploration LunarLander-v3 + baseline documentée (≥ 50 épisodes) | M1 | [~] |
 | Mission — journal d'expériences TensorBoard + modèles sauvegardés | M2 | [ ] |
 | Mission — agent > 200 de moyenne sur 100 épisodes (écart-type faible) → `models/best_model.zip` | M2 | [ ] |
 | **Livrable 1** — Notebook mission complet et commenté (+ instructions API/GUI/dashboard) | M | [ ] |
