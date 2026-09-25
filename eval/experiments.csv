@@ -1,0 +1,11 @@
+run,algo,change,timesteps,n_envs,eval_episodes,mean_reward,std_reward,success_rate,duration_s,date
+dqn_lr,DQN,learning_rate 1e-4 → 6.3e-4,100000,1,50,-134.5,36.5,0.0,257,2026-09-21 17:59
+dqn_buffer,DQN,buffer_size 1e6 → 50 000,100000,1,50,30.7,167.4,0.26,213,2026-09-21 18:02
+dqn_batch,DQN,batch_size 32 → 128,100000,1,50,-105.7,65.9,0.02,213,2026-09-21 18:06
+dqn_target,DQN,target_update_interval 10 000 → 250,100000,1,50,-95.7,56.3,0.0,221,2026-09-21 18:10
+dqn_gradsteps,DQN,gradient_steps 1 → -1,100000,1,50,-131.7,38.0,0.0,343,2026-09-21 18:16
+dqn_explo,DQN,exploration_fraction 0.1 → 0.12,100000,1,50,37.3,155.4,0.18,208,2026-09-21 18:19
+dqn_eps,DQN,exploration_final_eps 0.05 → 0.1,100000,1,50,95.0,145.2,0.32,206,2026-09-21 18:23
+dqn_net,DQN,"net_arch [64, 64] → [256, 256]",100000,1,50,-108.8,122.3,0.08,205,2026-09-21 18:26
+dqn_combine,DQN,combinaison des réglages retenus,500000,1,100,192.1,108.1,0.69,2114,2026-09-21 19:01
+ppo_combine,PPO,réglages PPO adaptés à LunarLander,1000000,16,100,247.6,27.1,0.98,1049,2026-09-21 19:19

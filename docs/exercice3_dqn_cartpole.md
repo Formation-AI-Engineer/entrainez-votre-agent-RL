@@ -33,14 +33,19 @@ Exercice entièrement guidé, vérifié avec le mentor.
 - [x] Démonstration du replay buffer : 5 transitions poussées dans une mémoire de capacité 3, puis tirage
 
 ### 3.2 Comprenez et assemblez la boucle d'entraînement DQN
-> **L'énoncé précise que la boucle est fournie par le mentor** : « demandez-lui de vous en partager le
-> code ». Le travail demandé est de l'analyser, la comprendre et la faire fonctionner.
-- [ ] Demander le code de la boucle au mentor
-- [ ] L'intégrer avec les classes de la tâche 3.1 et l'exécuter entièrement
-- [ ] Progression des récompenses affichée **tous les 50 épisodes**
-- [ ] **Graphique final** des récompenses par épisode
-- [ ] Repérer et commenter : sélection d'action, calcul des Q-values (`policy_net`), valeur cible
-      (`target_net`), calcul de la perte, étape d'optimisation, copie périodique des poids
+> Code **fourni par le mentor** (message du 23/09/2026), comme le prévoit l'énoncé.
+- [x] Boucle intégrée avec les classes `DQN` et `ReplayBuffer` de la tâche 3.1 (les redéfinitions du
+      message sont donc écartées)
+- [x] Réseau cible (`target_net`), optimiseur `AdamW`, perte de Huber, écrêtage des gradients
+- [x] Exécution complète : 600 épisodes, environ 2 minutes ; moyenne des 50 derniers épisodes de **11 à
+      133** (plateau à partir de l'épisode 350)
+- [x] Progression affichée tous les 50 épisodes
+- [x] Graphique final : récompense par épisode + moyenne mobile sur 50 épisodes
+- [x] Points repérés et commentés : sélection d'action epsilon-greedy, `policy_net(...).gather(1, actions)`,
+      cible via `target_net(...).max(1)[0]`, perte, optimisation, copie des poids tous les 10 épisodes
+- [x] **Deux corrections apportées au code du mentor**, signalées en commentaire :
+  - la valeur future n'est coupée que sur `terminated` (le code coupait sur `terminated or truncated`) ;
+  - graines fixées (`env.reset(seed=…)`, `action_space.seed(…)`) pour un entraînement reproductible
 
 ### 3.3 Entraînez et évaluez avec Stable-Baselines3
 - [x] `from stable_baselines3 import DQN as SB3DQN` (alias : la classe `DQN` manuelle existe déjà) ;
@@ -70,4 +75,4 @@ Exercice entièrement guidé, vérifié avec le mentor.
 ## Outils & ressources
 - PyTorch (tutoriel DQN officiel), `collections.deque`, Gymnasium, SB3 (doc DQN, tutoriel SB3).
 
-## Statut : EN COURS (3.1 et 3.3 faits ; 3.2 en attente du code du mentor)
+## Statut : TERMINÉ (reste : partage du notebook au mentor)

@@ -156,8 +156,39 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
 - **Vitesse mesurée sur la machine** : DQN ≈ 1,2 min pour 100 000 pas, PPO ≈ 2,3 min — les entraînements
   de la mission restent confortables en CPU.
 
+- **Bases de référence (100 000 pas, 50 épisodes d'évaluation)** : DQN **15,5 ± 135,3**, PPO
+  **−16,9 ± 136,4**, contre −172,0 ± 111,0 pour le hasard. DQN devance PPO à budget égal, mais l'écart
+  (32 points) est petit devant l'écart-type : les deux algorithmes restent candidats pour l'étape 2.
+- **Étape 2 lancée via `scripts/tune.py`** plutôt que dans le notebook : la campagne dure environ une
+  heure. Le script écrit `eval/experiments.csv` et les journaux TensorBoard ; le notebook relira les
+  résultats, ce qui garde sa réexécution rapide.
+
+- **Boucle d'entraînement DQN reçue du mentor** (23/09/2026) et intégrée avec nos classes de la tâche
+  3.1 : son `ReplayBuffer` et son `DQN` en double sont écartés, notre buffer étant compatible avec son
+  `optimize_model` (`zip(*transitions)`). Résultat : moyenne des 50 derniers épisodes de 11 à **133** en
+  600 épisodes (2 min).
+- **Deux corrections apportées à son code, à lui signaler** :
+  - il coupait la valeur future sur `terminated or truncated` ; une coupure à 500 pas n'est pas une fin
+    du problème, donc on ne coupe que sur `terminated` (c'est aussi ce que fait le tutoriel DQN officiel
+    de PyTorch, cité en ressource par l'énoncé) ;
+  - aucune graine n'était fixée : ajout de `env.reset(seed=…)` et `action_space.seed(…)`.
+
+### Mission — étape 2 (optimisation)
+- **Campagne de 10 expériences (1 h 20)** via `scripts/tune.py`, un hyperparamètre à la fois à partir des
+  valeurs par défaut de DQN, puis deux combinaisons évaluées sur 100 épisodes.
+- **Constat marquant** : pris isolément, la plupart des changements **dégradent** le résultat
+  (`learning_rate` seul : −134,5 contre 15,5 pour la référence). Seule leur **combinaison**, avec un
+  budget plus large, fait la différence.
+- **PPO retenu plutôt que DQN** : 247,6 ± 27,1 (98 % des épisodes ≥ 200) contre 192,1 ± 108,1 pour le DQN
+  combiné. La règle de l'énoncé (DQN pour le discret) reste valable, mais la mesure tranche, surtout sur
+  la **régularité** exigée par l'énoncé. La courbe du DQN combiné monte à 180 puis s'effondre vers 40 :
+  instabilité classique, déjà observée sur CartPole. **À discuter en session de mentorat.**
+- **Piste non explorée, faute de temps** : un `EvalCallback` qui sauvegarde le meilleur modèle en cours
+  d'entraînement aurait rattrapé le pic du DQN combiné.
+- **Modèle final** : `models/best_model.zip` + `best_model.json` (algorithme, budget, score, date).
+  Évaluation finale après rechargement : **247,6 ± 27,1**, aucun épisode négatif.
+
 ## 4. Éléments à demander au mentor
-- [ ] **Exercice 3, étape 2** : la **boucle d'entraînement DQN** (code fourni par le mentor selon l'énoncé).
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).
 - [ ] Format du livrable API/GUI/dashboard : un `.py` unique par livrable ou un dossier de modules zippé ?
 

@@ -34,11 +34,11 @@ plus une **étape 0** de préparation d'environnement.
 | Notes des 2 ressources vidéo (concepts → vocabulaire de soutenance) | R1–R2 | [ ] |
 | Notebook exercice 1 : espaces CartPole + 10 épisodes aléatoires | E1 | [x] |
 | Notebook exercice 2 : Q-table (16, 4) + Q-Learning + taux de réussite sur 100 épisodes | E2 | [x] |
-| Notebook exercice 3 : classes `DQN` + `ReplayBuffer`, boucle DQN (mentor) + courbe, DQN SB3 ≥ 25 000 pas + `dqn_cartpole.zip` | E3 | [~] |
+| Notebook exercice 3 : classes `DQN` + `ReplayBuffer`, boucle DQN (mentor) + courbe, DQN SB3 ≥ 25 000 pas + `dqn_cartpole.zip` | E3 | [x] |
 | Notebook exercices partagé au mentor (ipynb / lien Colab) | E1–E3 | [ ] |
-| Mission — exploration LunarLander-v3 + baseline documentée (≥ 50 épisodes) | M1 | [~] |
-| Mission — journal d'expériences TensorBoard + modèles sauvegardés | M2 | [ ] |
-| Mission — agent > 200 de moyenne sur 100 épisodes (écart-type faible) → `models/best_model.zip` | M2 | [ ] |
+| Mission — exploration LunarLander-v3 + baseline documentée (≥ 50 épisodes) | M1 | [x] |
+| Mission — journal d'expériences TensorBoard + modèles sauvegardés | M2 | [x] |
+| Mission — agent > 200 de moyenne sur 100 épisodes (écart-type faible) → `models/best_model.zip` | M2 | [x] |
 | **Livrable 1** — Notebook mission complet et commenté (+ instructions API/GUI/dashboard) | M | [ ] |
 | **Livrable 2** — Vidéo 20–30 s d'un atterrissage réussi (`.mp4`) | M3 | [ ] |
 | **Livrable 3** — API FastAPI (`/play` : état → action) — code source | M3 | [ ] |

@@ -1,0 +1,12 @@
+{
+  "run": "ppo_combine",
+  "algo": "PPO",
+  "timesteps": 1000000,
+  "n_envs": 16,
+  "mean_reward": 247.6,
+  "std_reward": 27.1,
+  "success_rate": 0.98,
+  "eval_episodes": 100,
+  "env_id": "LunarLander-v3",
+  "date": "2026-09-21 19:19"
+}

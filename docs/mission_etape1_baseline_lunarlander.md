@@ -28,10 +28,14 @@ mesurer une performance initiale.
       le plus prometteur sera optimisé à l'étape 2
 
 ### M1.3 Entraînez et évaluez les agents de référence
-- [ ] DQN avec les paramètres par défaut, `evaluate_policy` sur **≥ 50 épisodes**
-- [ ] PPO avec les paramètres par défaut, même évaluation
-- [ ] Tableau comparatif (algorithme, pas, durée, moyenne ± écart-type) documenté dans le notebook
-- [ ] Modèles de référence sauvegardés dans `models/`
+- [x] Fonction `train_baseline(algo_class, algo_name, total_timesteps)` : entraînement, évaluation et
+      sauvegarde, identique pour les deux algorithmes
+- [x] DQN, paramètres par défaut, 100 000 pas → **15,5 ± 135,3** sur 50 épisodes (267 s)
+- [x] PPO, paramètres par défaut, 100 000 pas → **−16,9 ± 136,4** sur 50 épisodes (194 s)
+- [x] Tableau comparatif dans le notebook, avec rappel de la politique aléatoire (−172,0 ± 111,0)
+- [x] Modèles sauvegardés : `models/baseline_dqn.zip`, `models/baseline_ppo.zip` ; journaux TensorBoard
+      `DQN_baseline_1` et `PPO_baseline_1`
+- [x] Constat : les deux agents restent très loin de 200 et très irréguliers → justifie l'étape 2
 
 ## Points de vigilance (énoncé)
 - **Ne pas passer trop de temps** à chercher un bon score à cette étape : l'objectif est un **pipeline
@@ -42,4 +46,4 @@ mesurer une performance initiale.
 ## Outils & ressources
 - Gymnasium (documentation de LunarLander-v3), Stable-Baselines3, TensorBoard.
 
-## Statut : EN COURS (M1.1 et M1.2 faits)
+## Statut : TERMINÉ
