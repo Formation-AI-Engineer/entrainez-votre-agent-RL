@@ -67,9 +67,13 @@ uv run python scripts/check_imports.py
 # Notebooks (exercices + mission)
 uv run jupyter lab
 
-# Entraîner / évaluer un agent LunarLander (mission étapes 1-2)             [à venir]
-uv run python scripts/train.py --algo DQN --timesteps 500000
-uv run python scripts/evaluate.py --model models/best_model.zip --episodes 100
+# Campagne d'expériences LunarLander (mission étape 2) : ~1 h 20, reprenable
+uv run python scripts/tune.py                  # expériences manquantes seulement
+uv run python scripts/tune.py --only dqn_eps   # une expérience précise
+uv run python scripts/tune.py --force          # tout relancer
+# → résultats dans eval/experiments.csv, courbes dans logs/, modèles dans models/
+
+# Courbes d'entraînement
 uv run tensorboard --logdir logs
 
 # Enregistrer la vidéo d'un atterrissage réussi (livrable 2)                [à venir]

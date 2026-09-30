@@ -8,8 +8,9 @@ Résultats : ``eval/experiments.csv`` (une ligne par expérience), journaux Tens
 ``logs/``, modèles dans ``models/``.
 
 Usage :
-    uv run python scripts/tune.py                 # lance les expériences manquantes
-    uv run python scripts/tune.py --only lr_6e-4  # relance une expérience précise
+    uv run python scripts/tune.py                  # lance les expériences manquantes
+    uv run python scripts/tune.py --only dqn_eps   # relance une expérience précise
+    uv run python scripts/tune.py --force          # relance tout
 """
 
 from __future__ import annotations
