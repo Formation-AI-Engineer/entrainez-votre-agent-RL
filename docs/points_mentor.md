@@ -188,6 +188,18 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
 - **Modèle final** : `models/best_model.zip` + `best_model.json` (algorithme, budget, score, date).
   Évaluation finale après rechargement : **247,6 ± 27,1**, aucun épisode négatif.
 
+### Mission — étape 3 (déploiement)
+- **Séparation stricte demandée par l'énoncé** : toute la logique RL est dans `lander/` (chargement du
+  modèle, décision, déroulé d'une partie, journalisation). L'API expose ce module ; les interfaces
+  Streamlit n'appellent que l'API et n'importent ni Gymnasium ni SB3.
+- **Issue d'une partie lue sur la récompense du dernier pas** (+100 posé, −100 crash, sinon hors délai) :
+  la récompense totale ne suffit pas à distinguer une pose d'un crash, comme l'ont montré les mesures de
+  l'étape 1.
+- **Scores par action enregistrés à chaque pas** (probabilités pour PPO, valeurs Q pour DQN) : c'est la
+  matière première de la partie « décisions de l'IA selon les circonstances » du tableau de bord.
+- **Images optionnelles** (`record_frames`) : une partie coûte 0,1 s sans images et 1,1 s avec, et les 359
+  images ne sont jamais écrites sur disque. Le journal JSON d'une partie pèse 62 Ko.
+
 ## 4. Éléments à demander au mentor
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).
 - [ ] Format du livrable API/GUI/dashboard : un `.py` unique par livrable ou un dossier de modules zippé ?
