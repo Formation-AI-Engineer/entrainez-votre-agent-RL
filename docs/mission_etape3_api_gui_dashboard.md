@@ -42,10 +42,15 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
       0,1 s sans images, 1,1 s avec les 359 images ; journal JSON de 62 Ko
 
 ### M3.2 API FastAPI — livrable 3
-- [ ] `api/schemas.py` : modèles Pydantic des requêtes et réponses
-- [ ] `api/main.py` : modèle chargé **une seule fois** au démarrage ; `GET /health`,
-      `POST /play` (état → action), `POST /episode` (partie jouée côté serveur), `GET /episodes`
-- [ ] Tests `tests/test_api.py`
+- [x] `api/schemas.py` : modèles Pydantic des requêtes et réponses (observation de 8 valeurs imposée)
+- [x] `api/main.py` : modèle chargé **une seule fois** au démarrage (`lifespan`), erreur 503 si absent
+- [x] `GET /health` : état de l'API et identité du modèle servi (PPO, 247,6)
+- [x] `POST /play` : état → action, libellé et score des 4 actions ; 422 si l'observation est invalide
+- [x] `POST /episode` : partie jouée côté serveur, déroulé complet, animation GIF optionnelle
+      (154 Ko en base64), journalisation optionnelle
+- [x] `GET /episodes` : parties journalisées et agrégats (moyenne, écart-type, taux de réussite, issues)
+- [x] `GET /` redirige vers la documentation interactive `/docs`
+- [x] Tests `tests/test_api.py` (6) et `tests/test_lander.py` (4) : **10 tests verts en 4 s**
 
 ### M3.3 Vidéo — livrable 2
 - [ ] `scripts/record_video.py` : plusieurs atterrissages réussis enchaînés, 20 à 30 s, `videos/*.mp4`
@@ -65,4 +70,4 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
 ## Outils & ressources
 - FastAPI, Streamlit, `RecordVideo` + moviepy.
 
-## Statut : EN COURS (M3.1 fait)
+## Statut : EN COURS (M3.1 et M3.2 faits)

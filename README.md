@@ -79,8 +79,16 @@ uv run tensorboard --logdir logs
 # Enregistrer la vidéo d'un atterrissage réussi (livrable 2)                [à venir]
 uv run python scripts/record_video.py --model models/best_model.zip
 
-# API REST (livrable 3) → Swagger : http://localhost:8000/docs               [à venir]
+# API REST (livrable 3) → Swagger : http://localhost:8000/docs
 uv run uvicorn api.main:app --reload
+#   GET  /health    état de l'API et modèle servi
+#   POST /play      un état (8 valeurs) → l'action choisie et le score des 4 actions
+#   POST /episode   joue une partie complète côté serveur (animation GIF optionnelle)
+#   GET  /episodes  parties journalisées et agrégats (source du tableau de bord)
+
+# Tests et lint
+uv run pytest
+uv run ruff check .
 
 # GUI (livrable 4) et tableau de bord (livrable 5)                          [à venir]
 uv run streamlit run app/gui.py
