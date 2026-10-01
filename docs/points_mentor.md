@@ -207,6 +207,14 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
 - **`RecordVideo` de Gymnasium écarté** : le wrapper enregistre un fichier par épisode, réussi ou non.
   Les images sont déjà produites par `play_episode(record_frames=True)`, il suffit de les concaténer
   et de les écrire une fois en h264 (imageio-ffmpeg).
+- **GUI : un seul appel `POST /episode`** plutôt qu'un appel `POST /play` par pas de temps. La partie
+  est jouée côté serveur, l'interface reçoit le déroulé complet et l'animation en une réponse : c'est
+  la séparation demandée (aucune boucle d'environnement côté interface) et une seule requête HTTP.
+- **Interface testée sans navigateur** avec `streamlit.testing.v1.AppTest` : le script est exécuté,
+  le clic sur le bouton simulé, et on vérifie qu'aucune exception n'est levée et que les valeurs
+  affichées sont les bonnes. D'où le code de la page rangé dans une fonction `main()` appelée sous
+  `if __name__ == "__main__"` : importable pour les tests, exécutable par `streamlit run`.
+- **Animation affichée via une balise `<img>`** et non `st.image` : `st.image` ne rejoue pas les GIF animés.
 
 ## 4. Éléments à demander au mentor
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).

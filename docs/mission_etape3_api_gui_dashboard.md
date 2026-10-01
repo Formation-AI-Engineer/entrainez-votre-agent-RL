@@ -60,8 +60,13 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
       23,3 s à 50 images/s, 600 × 400, h264, 201 Ko**
 
 ### M3.4 Interface graphique — livrable 4
-- [ ] `app/gui.py` : lance une partie via l'API, affiche l'animation et la télémétrie
-- [ ] **Aucun import de Gymnasium ni de SB3** dans `app/`
+- [x] `app/gui.py` : barre latérale (adresse de l'API, état du modèle servi, graine, journalisation),
+      `POST /episode` au clic, puis animation GIF, bilan (récompense / durée / carburant),
+      télémétrie (récompense cumulée, altitude et vitesse verticale, moteurs utilisés) et déroulé détaillé
+- [x] **Aucun import de Gymnasium ni de SB3** dans `app/` : seul `lander.config` est importé, pour
+      l'adresse de l'API et les libellés des actions — il ne contient que des constantes
+- [x] Vérifié avec `streamlit.testing.v1.AppTest` : page rendue sans exception, clic sur « Lancer une
+      partie » → **posé, 240,8 points, 358 pas, GIF de 115 Ko, télémétrie de 358 × 10**
 
 ### M3.5 Tableau de bord — livrable 5
 - [ ] `app/dashboard.py` : nombre de parties, moyenne, écart-type, **issues** (posé / crash / hors délai),
@@ -74,4 +79,4 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
 ## Outils & ressources
 - FastAPI, Streamlit, `RecordVideo` + moviepy.
 
-## Statut : EN COURS (M3.1 à M3.3 faits)
+## Statut : EN COURS (M3.1 à M3.4 faits)

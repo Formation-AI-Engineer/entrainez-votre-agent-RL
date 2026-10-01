@@ -91,8 +91,12 @@ uv run uvicorn api.main:app --reload
 uv run pytest
 uv run ruff check .
 
-# GUI (livrable 4) et tableau de bord (livrable 5)                          [à venir]
-uv run streamlit run app/gui.py
+# GUI (livrable 4) : joue une partie via l'API et affiche animation + télémétrie
+uv run streamlit run app/gui.py                        # → http://localhost:8501
+# Si l'API n'écoute pas sur le port par défaut, le lui indiquer :
+API_URL=http://127.0.0.1:8001 uv run streamlit run app/gui.py --server.port 8502
+
+# Tableau de bord (livrable 5)                                              [à venir]
 uv run streamlit run app/dashboard.py
 ```
 
