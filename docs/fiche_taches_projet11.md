@@ -39,12 +39,12 @@ plus une **étape 0** de préparation d'environnement.
 | Mission — exploration LunarLander-v3 + baseline documentée (≥ 50 épisodes) | M1 | [x] |
 | Mission — journal d'expériences TensorBoard + modèles sauvegardés | M2 | [x] |
 | Mission — agent > 200 de moyenne sur 100 épisodes (écart-type faible) → `models/best_model.zip` | M2 | [x] |
-| **Livrable 1** — Notebook mission complet et commenté (+ instructions API/GUI/dashboard) | M | [ ] |
-| **Livrable 2** — Vidéo 20–30 s d'un atterrissage réussi (`.mp4`) | M3 | [ ] |
-| **Livrable 3** — API FastAPI (`/play` : état → action) — code source | M3 | [ ] |
-| **Livrable 4** — GUI Streamlit : partie jouée par l'agent (animation) — code source | M3 | [ ] |
-| **Livrable 5** — Tableau de bord Streamlit : courbes, moyenne, écart-type, décisions | M3 | [ ] |
-| Tests (API, chargement modèle, logique d'épisode) + lint ruff | M3 | [ ] |
+| **Livrable 1** — Notebook mission complet et commenté (+ instructions API/GUI/dashboard) | M | [x] |
+| **Livrable 2** — Vidéo 20–30 s d'un atterrissage réussi (`.mp4`) | M3 | [x] |
+| **Livrable 3** — API FastAPI (`/play` : état → action) — code source | M3 | [x] |
+| **Livrable 4** — GUI Streamlit : partie jouée par l'agent (animation) — code source | M3 | [x] |
+| **Livrable 5** — Tableau de bord Streamlit : courbes, moyenne, écart-type, décisions | M3 | [x] |
+| Tests (API, chargement modèle, logique d'épisode) + lint ruff | M3 | [x] |
 | Zip `Titre_du_projet_nom_prenom` avec fichiers nommés `Nom_Prenom_n°_livrable_092026` | Bilan | [ ] |
 | Fiche d'autoévaluation OpenClassrooms complétée | Bilan | [ ] |
 | `README.md` final (résultats, reproduction, lancement API/GUI/dashboard) | Bilan | [ ] |

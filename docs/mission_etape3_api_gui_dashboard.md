@@ -80,10 +80,17 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
       rapide (9 pas), **59 %** entre 0,1 et 0,3 d'altitude, et **69 %** de « ne rien faire » au sol
 
 ### M3.6 Documentation
-- [ ] Section « déploiement » du notebook de mission : architecture, extraits de code, instructions
-- [ ] `README.md` : commandes de lancement
+- [x] Partie 3 du notebook de mission : architecture et rôle de chaque dossier, tableau des endpoints,
+      extrait du chargement du modèle au démarrage, puis trois appels exécutés **via le client de test de
+      FastAPI** (donc sans serveur à lancer) : `/health` + `/play`, `/episode` avec son animation affichée
+      dans le notebook, `/episodes` et ses agrégats
+- [x] Section « instructions d'utilisation » : commandes des cinq livrables, solution si le port 8000 est
+      occupé, et ce que montrent la GUI et le tableau de bord
+- [x] `README.md` : commandes de lancement réelles (API, GUI, tableau de bord, vidéo, tests)
+- [x] Seules les nouvelles cellules ont été exécutées : réexécuter le notebook entier relancerait les
+      entraînements de l'étape 1 et changerait les chiffres déjà commentés
 
 ## Outils & ressources
 - FastAPI, Streamlit, `RecordVideo` + moviepy.
 
-## Statut : EN COURS (M3.1 à M3.5 faits)
+## Statut : TERMINÉE (M3.1 à M3.6)
