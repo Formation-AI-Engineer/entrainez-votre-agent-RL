@@ -53,7 +53,11 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
 - [x] Tests `tests/test_api.py` (6) et `tests/test_lander.py` (4) : **10 tests verts en 4 s**
 
 ### M3.3 Vidéo — livrable 2
-- [ ] `scripts/record_video.py` : plusieurs atterrissages réussis enchaînés, 20 à 30 s, `videos/*.mp4`
+- [x] `scripts/record_video.py` : joue des parties avec le modèle livré, ne retient que les
+      réussites (≥ 200) et empile leurs images jusqu'à la durée minimale demandée (20 s par défaut),
+      sans jamais couper une partie en vol ; une demi-seconde d'arrêt sur l'image finale
+- [x] Vérifié : `videos/eagle1_landings.mp4` → **3 atterrissages (268,0 · 237,1 · 221,2),
+      23,3 s à 50 images/s, 600 × 400, h264, 201 Ko**
 
 ### M3.4 Interface graphique — livrable 4
 - [ ] `app/gui.py` : lance une partie via l'API, affiche l'animation et la télémétrie
@@ -70,4 +74,4 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
 ## Outils & ressources
 - FastAPI, Streamlit, `RecordVideo` + moviepy.
 
-## Statut : EN COURS (M3.1 et M3.2 faits)
+## Statut : EN COURS (M3.1 à M3.3 faits)

@@ -199,6 +199,14 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   matière première de la partie « décisions de l'IA selon les circonstances » du tableau de bord.
 - **Images optionnelles** (`record_frames`) : une partie coûte 0,1 s sans images et 1,1 s avec, et les 359
   images ne sont jamais écrites sur disque. Le journal JSON d'une partie pèse 62 Ko.
+- **Vidéo (livrable 2) : plusieurs atterrissages enchaînés** plutôt qu'un seul épisode ralenti. Une
+  partie réussie dure environ 7 s à 50 images/s ; trois parties donnent 23,3 s, dans la fenêtre des
+  20 à 30 s. `scripts/record_video.py` rejoue les graines 0, 1, 2… avec le modèle livré, **n'empile
+  que les parties réussies** (≥ 200) et s'arrête dès que la durée minimale est atteinte, sans jamais
+  couper une partie en vol — d'où une durée légèrement variable plutôt qu'un montage tronqué.
+- **`RecordVideo` de Gymnasium écarté** : le wrapper enregistre un fichier par épisode, réussi ou non.
+  Les images sont déjà produites par `play_episode(record_frames=True)`, il suffit de les concaténer
+  et de les écrire une fois en h264 (imageio-ffmpeg).
 
 ## 4. Éléments à demander au mentor
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).
@@ -207,7 +215,7 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
 ## 5. Questions ouvertes
 - Budget d'entraînement raisonnable attendu pour dépasser 200 en CPU (≈ 5×10⁵ pas DQN ?) ;
 - Écart-type « faible » : y a-t-il un seuil attendu (ex. < 50) ?
-- Vidéo 20–30 s : un seul épisode ralenti ou plusieurs atterrissages enchaînés ?
+- Vidéo 20–30 s : plusieurs atterrissages enchaînés retenus ; confirmer que c'est bien attendu.
 - Le tableau de bord doit-il suivre les **parties jouées** (inférence) et/ou les **courbes d'entraînement** ?
   (Prévu : les deux.)
 

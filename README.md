@@ -76,8 +76,9 @@ uv run python scripts/tune.py --force          # tout relancer
 # Courbes d'entraînement
 uv run tensorboard --logdir logs
 
-# Enregistrer la vidéo d'un atterrissage réussi (livrable 2)                [à venir]
-uv run python scripts/record_video.py --model models/best_model.zip
+# Enregistrer la vidéo d'atterrissages réussis (livrable 2) → videos/eagle1_landings.mp4
+uv run python scripts/record_video.py                  # ~23 s, 3 atterrissages enchaînés
+uv run python scripts/record_video.py --min-seconds 25 # vidéo plus longue
 
 # API REST (livrable 3) → Swagger : http://localhost:8000/docs
 uv run uvicorn api.main:app --reload
