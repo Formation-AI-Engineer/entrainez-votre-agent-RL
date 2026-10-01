@@ -22,6 +22,7 @@ from fastapi import FastAPI, HTTPException  # noqa: E402
 from fastapi.responses import RedirectResponse  # noqa: E402
 
 from api.schemas import (  # noqa: E402
+    EpisodeDetail,
     EpisodeRequest,
     EpisodeResponse,
     EpisodesResponse,
@@ -32,11 +33,25 @@ from api.schemas import (  # noqa: E402
 )
 from lander.agent import load_agent, load_metadata, predict  # noqa: E402
 from lander.config import ENV_ID, MODEL_PATH  # noqa: E402
-from lander.episode import load_episodes, play_episode, save_episode  # noqa: E402
+from lander.episode import (  # noqa: E402
+    load_episode,
+    load_episodes,
+    play_episode,
+    save_episode,
+)
 
 GIF_FRAME_STEP = 3  # une image sur trois : animation plus légère
 GIF_FPS = 20
-SUMMARY_FIELDS = ("date", "seed", "total_reward", "steps", "outcome", "success", "fuel_cost")
+SUMMARY_FIELDS = (
+    "episode_id",
+    "date",
+    "seed",
+    "total_reward",
+    "steps",
+    "outcome",
+    "success",
+    "fuel_cost",
+)
 
 served = {}  # modèle et métadonnées, chargés une seule fois au démarrage
 
@@ -134,3 +149,12 @@ def episodes() -> EpisodesResponse:
             for episode in played
         ],
     )
+
+
+@app.get("/episodes/{episode_id}", response_model=EpisodeDetail)
+def episode_detail(episode_id: str) -> EpisodeDetail:
+    """Déroulé complet d'une partie journalisée : source de l'analyse des décisions de l'agent."""
+    try:
+        return EpisodeDetail(**load_episode(episode_id))
+    except (ValueError, FileNotFoundError):
+        raise HTTPException(status_code=404, detail=f"Partie inconnue : {episode_id}") from None

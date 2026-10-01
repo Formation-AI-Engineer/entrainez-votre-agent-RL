@@ -61,3 +61,19 @@ def test_episodes_returns_aggregates(client):
     body = client.get("/episodes").json()
     assert body["count"] == len(body["episodes"])
     assert sum(body["outcomes"].values()) == body["count"]
+
+
+def test_episode_detail_returns_the_full_trajectory(client):
+    """Une partie journalisée peut être relue avec son déroulé, via son identifiant."""
+    listed = client.get("/episodes").json()["episodes"]
+    if not listed:
+        pytest.skip("aucune partie journalisée")
+    body = client.get(f"/episodes/{listed[0]['episode_id']}").json()
+    assert body["episode_id"] == listed[0]["episode_id"]
+    assert body["steps"] == len(body["trajectory"])
+
+
+def test_episode_detail_rejects_an_unknown_id(client):
+    """Un identifiant inconnu ou malformé renvoie 404, sans lire de fichier arbitraire."""
+    assert client.get("/episodes/episode_20200101-000000-000").status_code == 404
+    assert client.get("/episodes/..%2F..%2Fsecret").status_code == 404

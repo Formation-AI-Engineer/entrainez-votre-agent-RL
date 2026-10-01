@@ -7,7 +7,7 @@ import pytest
 
 from lander.agent import load_agent, load_metadata, predict
 from lander.config import ACTION_LABELS, MODEL_PATH
-from lander.episode import episode_outcome, play_episode
+from lander.episode import episode_outcome, load_episode, play_episode
 
 LANDING_OBSERVATION = np.array([0.0, 1.4, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0], dtype=np.float32)
 
@@ -47,3 +47,9 @@ def test_play_episode_is_reproducible(model):
     assert first["total_reward"] == second["total_reward"]
     assert first["steps"] == second["steps"]
     assert first["trajectory"][0] == second["trajectory"][0]
+
+
+def test_load_episode_refuses_a_path_instead_of_an_id():
+    """Seul un nom de journal est accepté : l'API ne peut pas faire lire un fichier arbitraire."""
+    with pytest.raises(ValueError):
+        load_episode("../../etc/passwd")

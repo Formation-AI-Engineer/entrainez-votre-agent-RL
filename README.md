@@ -85,7 +85,8 @@ uv run uvicorn api.main:app --reload
 #   GET  /health    état de l'API et modèle servi
 #   POST /play      un état (8 valeurs) → l'action choisie et le score des 4 actions
 #   POST /episode   joue une partie complète côté serveur (animation GIF optionnelle)
-#   GET  /episodes  parties journalisées et agrégats (source du tableau de bord)
+#   GET  /episodes       parties journalisées et agrégats (source du tableau de bord)
+#   GET  /episodes/{id}  déroulé complet d'une partie journalisée
 
 # Tests et lint
 uv run pytest
@@ -96,8 +97,8 @@ uv run streamlit run app/gui.py                        # → http://localhost:85
 # Si l'API n'écoute pas sur le port par défaut, le lui indiquer :
 API_URL=http://127.0.0.1:8001 uv run streamlit run app/gui.py --server.port 8502
 
-# Tableau de bord (livrable 5)                                              [à venir]
-uv run streamlit run app/dashboard.py
+# Tableau de bord (livrable 5) : agrégats du journal des parties
+API_URL=http://127.0.0.1:8001 uv run streamlit run app/dashboard.py --server.port 8503
 ```
 
 ## Suivi du projet

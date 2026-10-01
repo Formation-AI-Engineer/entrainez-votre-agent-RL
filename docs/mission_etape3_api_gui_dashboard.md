@@ -50,7 +50,7 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
       (154 Ko en base64), journalisation optionnelle
 - [x] `GET /episodes` : parties journalisées et agrégats (moyenne, écart-type, taux de réussite, issues)
 - [x] `GET /` redirige vers la documentation interactive `/docs`
-- [x] Tests `tests/test_api.py` (6) et `tests/test_lander.py` (4) : **10 tests verts en 4 s**
+- [x] Tests `tests/test_api.py` (8) et `tests/test_lander.py` (5) : **13 tests verts en 3 s**
 
 ### M3.3 Vidéo — livrable 2
 - [x] `scripts/record_video.py` : joue des parties avec le modèle livré, ne retient que les
@@ -69,8 +69,15 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
       partie » → **posé, 240,8 points, 358 pas, GIF de 115 Ko, télémétrie de 358 × 10**
 
 ### M3.5 Tableau de bord — livrable 5
-- [ ] `app/dashboard.py` : nombre de parties, moyenne, écart-type, **issues** (posé / crash / hors délai),
-      carburant, courbes de récompense, **décisions de l'agent selon les circonstances**
+- [x] `app/dashboard.py` : indicateurs (parties, récompense moyenne ± écart-type, taux de réussite,
+      carburant moyen), récompense de chaque partie face au seuil 200, part des **issues**
+      (posé / crash / hors délai), **décisions de l'agent selon les circonstances** (altitude,
+      vitesse verticale ou angle, au choix), et détail des parties en tableau
+- [x] `GET /episodes/{id}` ajouté à l'API pour relire le déroulé pas à pas d'une partie journalisée
+      (identifiant = nom du journal, validé par expression régulière côté `lander`)
+- [x] Vérifié sur **37 parties journalisées** : **248,2 ± 32,0**, **97 % de réussite**, 36 posé /
+      1 hors délai, 14 235 pas analysés. Lecture : moteur principal dans **100 %** des pas en chute
+      rapide (9 pas), **59 %** entre 0,1 et 0,3 d'altitude, et **69 %** de « ne rien faire » au sol
 
 ### M3.6 Documentation
 - [ ] Section « déploiement » du notebook de mission : architecture, extraits de code, instructions
@@ -79,4 +86,4 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
 ## Outils & ressources
 - FastAPI, Streamlit, `RecordVideo` + moviepy.
 
-## Statut : EN COURS (M3.1 à M3.4 faits)
+## Statut : EN COURS (M3.1 à M3.5 faits)

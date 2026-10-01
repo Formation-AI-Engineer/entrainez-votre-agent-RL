@@ -63,9 +63,17 @@ class EpisodeResponse(BaseModel):
     animation: str | None = Field(default=None, description="animation GIF encodée en base64")
 
 
+class EpisodeDetail(EpisodeResponse):
+    """Une partie journalisée relue dans son journal : déroulé complet, sans animation."""
+
+    episode_id: str
+    date: str
+
+
 class EpisodeSummary(BaseModel):
     """Résumé d'une partie journalisée, sans son déroulé détaillé."""
 
+    episode_id: str = Field(description="identifiant de la partie (nom de son journal)")
     date: str
     seed: int | None
     total_reward: float

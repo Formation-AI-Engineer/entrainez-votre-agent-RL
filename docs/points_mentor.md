@@ -215,6 +215,20 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   affichées sont les bonnes. D'où le code de la page rangé dans une fonction `main()` appelée sous
   `if __name__ == "__main__"` : importable pour les tests, exécutable par `streamlit run`.
 - **Animation affichée via une balise `<img>`** et non `st.image` : `st.image` ne rejoue pas les GIF animés.
+- **Tableau de bord alimenté par l'API, pas par les fichiers** : `GET /episodes` pour les agrégats et
+  `GET /episodes/{id}` pour le déroulé d'une partie. Le second endpoint a été ajouté pour la partie
+  « décisions selon les circonstances », qui a besoin du pas à pas. L'identifiant est le nom du journal,
+  validé par expression régulière dans `lander.episode.load_episode` : l'API ne peut pas être amenée à
+  lire un fichier arbitraire (deux tests le vérifient).
+- **Décisions selon les circonstances** : les pas de toutes les parties sont rangés en tranches
+  (altitude, vitesse verticale ou angle — la circonstance est un paramètre, une seule fonction trace
+  le graphique) et on affiche la part de chaque moteur dans chaque tranche. Le nombre de pas de la
+  tranche apparaît au survol, car certaines tranches sont très peu peuplées (9 pas en chute rapide
+  sur 14 235) et une part de 100 % y serait trompeuse.
+- **Couleurs choisies puis validées** (contraste, bandes de luminosité, séparation pour les daltonismes
+  protan / deutan / tritan) pour les deux thèmes de Streamlit, clair et sombre. Vert et rouge étant
+  proches à l'œil daltonien, l'issue d'une partie est toujours accompagnée de son icône et de son nom :
+  la couleur ne porte jamais seule l'information. Les parts empilées sont étiquetées directement.
 
 ## 4. Éléments à demander au mentor
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).
