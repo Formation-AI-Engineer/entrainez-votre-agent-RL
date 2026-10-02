@@ -81,9 +81,9 @@ data/episodes/  une partie jouée = un fichier JSON (source du tableau de bord)
 
 ### M3.6 Documentation
 - [x] Partie 3 du notebook de mission : architecture et rôle de chaque dossier, tableau des endpoints,
-      extrait du chargement du modèle au démarrage, puis trois appels exécutés **via le client de test de
-      FastAPI** (donc sans serveur à lancer) : `/health` + `/play`, `/episode` avec son animation affichée
-      dans le notebook, `/episodes` et ses agrégats
+      extrait du chargement du modèle au démarrage, validation Pydantic (422) et scores des actions.
+      Pas d'appel à l'API dans le notebook : la démonstration se fait en direct (GUI + tableau de bord) ;
+      la version avec appels via le client de test reste dans la branche `notebook-avec-api`
 - [x] Section « instructions d'utilisation » : commandes des cinq livrables, solution si le port 8000 est
       occupé, et ce que montrent la GUI et le tableau de bord
 - [x] `README.md` : commandes de lancement réelles (API, GUI, tableau de bord, vidéo, tests)

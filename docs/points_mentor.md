@@ -229,6 +229,11 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   protan / deutan / tritan) pour les deux thèmes de Streamlit, clair et sombre. Vert et rouge étant
   proches à l'œil daltonien, l'issue d'une partie est toujours accompagnée de son icône et de son nom :
   la couleur ne porte jamais seule l'information. Les parts empilées sont étiquetées directement.
+- **Partie 3 du notebook sans appel à l'API** : l'énoncé demande d'y documenter le code et les
+  instructions d'utilisation, pas d'interroger l'API. Les appels via le client de test de FastAPI
+  doublaient le tableau de bord, figeaient des chiffres qui changent à chaque partie jouée
+  (`data/episodes/`) et liaient le notebook à `api/`. La démonstration se fait en direct (GUI +
+  tableau de bord) ; l'ancienne version reste dans la branche `notebook-avec-api`.
 
 ## 4. Éléments à demander au mentor
 - [ ] **Fiche d'autoévaluation** : confirmer où la télécharger (page « Mission »).
