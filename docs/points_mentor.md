@@ -229,6 +229,8 @@ session de mentorat. Classé par nature. Les **questions ouvertes** sont regroup
   protan / deutan / tritan) pour les deux thèmes de Streamlit, clair et sombre. Vert et rouge étant
   proches à l'œil daltonien, l'issue d'une partie est toujours accompagnée de son icône et de son nom :
   la couleur ne porte jamais seule l'information. Les parts empilées sont étiquetées directement.
+- **Graine par défaut de la GUI : 42**, comme `SEED` partout ailleurs. Dans la GUI, la graine ne sert
+  qu'à choisir la partie rejouée (terrain et poussée initiale) ; 42 donne un atterrissage réussi.
 - **Partie 3 du notebook sans appel à l'API** : l'énoncé demande d'y documenter le code et les
   instructions d'utilisation, pas d'interroger l'API. Les appels via le client de test de FastAPI
   doublaient le tableau de bord, figeaient des chiffres qui changent à chaque partie jouée

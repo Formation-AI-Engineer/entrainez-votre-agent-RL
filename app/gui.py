@@ -94,7 +94,7 @@ def main() -> None:
         random_seed = st.checkbox(
             "Graine aléatoire", value=False, help="décocher pour rejouer à l'identique"
         )
-        seed = None if random_seed else st.number_input("Graine", min_value=0, value=7, step=1)
+        seed = None if random_seed else st.number_input("Graine", min_value=0, value=42, step=1)
         save = st.checkbox("Journaliser la partie", value=True, help="alimente le tableau de bord")
         if st.button("Lancer une partie", type="primary", width="stretch"):
             with st.spinner("Partie en cours côté API…"):
